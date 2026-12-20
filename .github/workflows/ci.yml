@@ -68,7 +68,7 @@ jobs:
           test -z "$(grep -o 'console\.' demo/app.js demo/index.html || true)"
           grep -q "Content-Security-Policy" demo/index.html
           test -z "$(grep -o 'innerHTML' demo/app.js || true)"
-          grep -qi "14456e" demo/styles.css
+          grep -qi "2a1454" demo/styles.css
 
   pip-audit:
     name: pip-audit (dependências)
