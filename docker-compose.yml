@@ -1,0 +1,15 @@
+services:
+  sisu-prazo-api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SISU_PRAZO_ENV: prod
+      SISU_PRAZO_DOCS: "false"
+      SISU_PRAZO_WEBHOOK_SECRET: "troque-por-um-segredo-longo"
+      SISU_PRAZO_API_KEY: "troque-por-uma-chave-longa"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

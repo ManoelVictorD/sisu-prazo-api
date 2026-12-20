@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="sisu-prazo-api: prazos de Enem, Sisu, Prouni e Fies de 2027 com fonte oficial e data de conferência. Sem edital publicado, sem data inventada.">
+<title>sisu-prazo-api: prazos do Sisu 2027 com fonte e conferência</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="sisu-prazo-api">
+<meta property="og:description" content="Prazos de Enem, Sisu, Prouni e Fies de 2027 com fonte oficial e data de conferência.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <p class="selo-topo">Edital do Sisu 2027 publicado em 18/12/2026</p>
+  <h1>Qual é o prazo,<br><mark>e quem confirmou?</mark></h1>
+  <p class="subtitulo">O MEC publicou o edital do <strong>Sisu 2027</strong> em
+  <strong>18/12/2026</strong>: resultado do Enem 2026 em <strong>18/01/2027</strong>,
+  inscrições de <strong>19 a 23/01/2027</strong>, chamada regular em
+  <strong>29/01/2027</strong> e lista de espera até <strong>02/02/2027</strong>.
+  Prouni e Fies ainda não tinham edital de candidatos na conferência de
+  20/12/2026, então aqui eles aparecem <strong>sem data</strong>, nunca com a
+  data do ano passado disfarçada de previsão.</p>
+  <ol class="trilho" aria-label="Linha do tempo do Sisu 2027">
+    <li><strong>18/01</strong><span>resultado do Enem 2026</span></li>
+    <li><strong>19 a 23/01</strong><span>inscrições do Sisu</span></li>
+    <li><strong>29/01</strong><span>chamada regular</span></li>
+    <li><strong>até 02/02</strong><span>lista de espera</span></li>
+  </ol>
+  <p class="nota-topo">Valem as edições do Enem de 2024, 2025 e 2026, com nota da
+  redação maior que zero e sem participação como treineiro na edição usada.</p>
+</header>
+<main id="conteudo">
+<div class="faixa" role="note">
+  <strong>Regra desta página:</strong> cada prazo mostra fonte oficial e data de
+  conferência. Prazo sem edital publicado entra como <strong>não publicado</strong>,
+  com datas vazias. Esta página roda <strong>só no seu navegador</strong>: nada é
+  enviado nem gravado.
+</div>
+  <section class="controles" aria-labelledby="titulo-controles">
+    <h2 id="titulo-controles">Consultar os prazos</h2>
+    <div class="atalhos" aria-label="Exemplos rápidos">
+      <button type="button" data-exemplo="sisu">Só o Sisu</button>
+      <button type="button" data-exemplo="prouni">Prouni sem data</button>
+      <button type="button" data-exemplo="todos">Todos os programas</button>
+      <button type="button" data-exemplo="limpar">Limpar a escolha</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label>Programa
+        <select id="programa">
+          <option value="">Escolha o programa</option>
+          <option value="todos" selected>Todos</option>
+          <option value="enem">Enem</option>
+          <option value="sisu">Sisu</option>
+          <option value="prouni">Prouni</option>
+          <option value="fies">Fies</option>
+        </select>
+      </label>
+      <label>Data de referência
+        <input id="referencia" type="date" value="2026-12-20" min="2026-01-01" max="2027-12-31">
+      </label>
+      <label>Buscar na etapa
+        <input id="busca" type="search" maxlength="60" placeholder="Ex.: lista de espera">
+      </label>
+      <button id="botao-ver" type="submit">Ver prazos</button>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+    <p id="resumo" class="resumo" role="status"></p>
+    <p class="consulta-api">A mesma resposta pela API local:
+      <code id="consulta">GET /v1/prazos?programa=sisu</code></p>
+  </section>
+  <section aria-labelledby="titulo-prazos">
+    <h2 id="titulo-prazos" class="titulo-quadro">Prazos de 2027, com fonte e conferência</h2>
+    <div id="quadro" class="quadro" aria-busy="true"><article class="cartao estado-carregando" data-estado="carregando" role="status"><div class="skeleton skeleton-cartao" aria-hidden="true"></div><p>Conferindo os prazos na fonte oficial…</p></article></div>
+    <p id="vazio" class="vazio" data-estado="vazio" hidden>Nenhum programa escolhido ainda.
+    Escolha Enem, Sisu, Prouni, Fies ou Todos para ver os prazos com fonte e data de
+    conferência. Se a busca não encontrar etapa, limpe a busca e tente de novo.</p>
+  </section>
+  <section class="elegibilidade" aria-labelledby="titulo-elegibilidade">
+    <h2 id="titulo-elegibilidade">A sua edição do Enem vale para o Sisu 2027?</h2>
+    <form id="form-elegibilidade" novalidate>
+      <label>Edição do Enem
+        <select id="edicao">
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+        </select>
+      </label>
+      <label>Nota da redação (0 a 1000)
+        <input id="nota" type="number" min="0" max="1000" step="1" value="800">
+      </label>
+      <label class="caixa"><input id="treineiro" type="checkbox"> Participei como treineiro</label>
+      <button id="botao-elegibilidade" type="submit">Conferir a regra</button>
+      <p id="erro-elegibilidade" class="erro" role="alert"></p>
+    </form>
+    <p id="resultado-elegibilidade" class="resumo" role="status"></p>
+  </section>
+  <section class="api" aria-labelledby="titulo-api">
+    <h2 id="titulo-api">Para quem desenvolve</h2>
+    <p>API livre local: <code>GET /v1/prazos?programa=sisu</code> devolve etapas,
+    datas, horário de Brasília quando a fonte declara, fonte oficial e data de
+    conferência; <code>GET /v1/proximos</code> ordena o que vem a seguir;
+    <code>POST /v1/webhook/mudanca</code> monta os eventos assinados de abertura,
+    fechamento e revisão; OpenAPI em <code>/openapi.json</code>, cache com ETag e
+    auditoria sem dado pessoal. Detalhes no README do repositório.</p>
+  </section>
+</main>
+<footer>sisu-prazo-api · dados <span id="versao-dados">2026.12.20</span> · nenhum dado sai desta página</footer>
+<script src="app.js"></script>
+<div class="sr-only" aria-live="polite" id="avisos"></div>
+</body>
+</html>

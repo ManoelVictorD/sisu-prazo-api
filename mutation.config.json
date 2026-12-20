@@ -1,0 +1,65 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "janela-proximo-30",
+      "arquivo": "src/sisu_prazo_api/core/prazos.py",
+      "de": "DIAS_PROXIMO = 30",
+      "para": "DIAS_PROXIMO = 31",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_prazos.py::test_situacao_todas_as_fases"
+      ]
+    },
+    {
+      "nome": "edicoes-sisu-2027",
+      "arquivo": "src/sisu_prazo_api/core/prazos.py",
+      "de": "EDICOES_SISU_2027 = (2024, 2025, 2026)",
+      "para": "EDICOES_SISU_2027 = (2023, 2024, 2025, 2026)",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_prazos.py::test_elegibilidade_edicoes_2024_2025_2026"
+      ]
+    },
+    {
+      "nome": "duracao-inclusiva",
+      "arquivo": "src/sisu_prazo_api/core/prazos.py",
+      "de": "item[\"duracao_dias\"] = (fim - inicio).days + 1",
+      "para": "item[\"duracao_dias\"] = (fim - inicio).days",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_prazos.py::test_sisu_inscricoes_janela_oficial"
+      ]
+    },
+    {
+      "nome": "marco-webhook-30",
+      "arquivo": "src/sisu_prazo_api/core/webhook.py",
+      "de": "MARCOS_DIAS = (30, 7, 1, 0)",
+      "para": "MARCOS_DIAS = (31, 7, 1, 0)",
+      "comando": [
+        "{python}",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_prazos.py::test_webhook_eventos_e_assinatura"
+      ]
+    }
+  ]
+}

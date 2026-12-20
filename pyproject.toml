@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sisu-prazo-api"
+version = "1.0.0"
+description = "API livre de prazos de Enem, Sisu, Prouni e Fies de 2027 com fonte oficial e data de conferência em cada prazo: Sisu 2027 com edital de 18/12/2026, Prouni e Fies sem data inventada enquanto não há edital, webhook assinado, cache e auditoria."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["sisu", "enem", "prouni", "fies", "prazos", "educacao", "api", "fastapi"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+]
+
+[project.scripts]
+sisu-prazo-api = "sisu_prazo_api.cli:main"
+
+[project.urls]
+Homepage = "https://manoelvictord.github.io/sisu-prazo-api/"
+Repository = "https://github.com/ManoelVictorD/sisu-prazo-api"
+Issues = "https://github.com/ManoelVictorD/sisu-prazo-api/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S"]
+ignore = ["S110", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "S106"]
+"fuzz/*.py" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Nascimento (20/12/2026): cobertura medida no nascimento com branch e travada
+# em ratchet (fail_under); mutação dirigida em scripts/mutation_check.py no CI.
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 96
+show_missing = true
+
+
+[tool.mypy]
+# Higiene A107: typecheck real no CI (mypy sobre src).
+ignore_missing_imports = true
+warn_unused_ignores = true
