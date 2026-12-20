@@ -37,3 +37,12 @@ cumprido (Prouni e Fies conferidos dentro da validade de 14 dias).
 
 Não inscreve ninguém, não usa conta gov.br, não substitui o edital do MEC nem
 o Portal Único, não prevê data de programa sem edital publicado.
+
+## Produto, persona e métricas (ESP-01)
+
+Jobs-to-be-done (JTBD): Quando integro ou confiro um prazo de Enem, Sisu, Prouni ou Fies, quero janela, fonte oficial e data de conferência juntas, para nunca publicar data inventada.
+
+Métrica North Star: Consultas de prazo respondidas com fonte e data de conferência presentes.
+
+Métrica de guarda: Prazo sem edital continua não publicado, com datas nulas, nunca estimado.
+
