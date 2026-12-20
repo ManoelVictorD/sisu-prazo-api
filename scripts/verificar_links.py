@@ -13,11 +13,7 @@ PULAR = {"node_modules", ".git", "coverage", "dist", "__pycache__", ".venv"}
 
 
 def main() -> int:
-    arquivos = [
-        p
-        for p in Path(".").rglob("*.md")
-        if not any(parte in PULAR for parte in p.parts)
-    ]
+    arquivos = [p for p in Path(".").rglob("*.md") if not any(parte in PULAR for parte in p.parts)]
     erros = 0
     conferidos = 0
     for arquivo in arquivos:
