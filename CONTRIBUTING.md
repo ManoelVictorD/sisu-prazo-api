@@ -23,3 +23,12 @@ segurança; contribuição boa é a que mantém esse padrão.
 
 Nunca commite segredo, `.env` ou dado pessoal. Vulnerabilidade vai pelo canal
 de `SECURITY.md`, não por issue pública.
+
+## Mensagens de commit
+
+Conventional Commits em português: `feat:`, `fix:`, `docs:`,
+`test:`, `refactor:`, `chore:` e `perf:`, com escopo quando ajudar,
+por exemplo `fix(interface): foco visível no botão principal`.
+Mudança que quebra compatibilidade marca `!` e explica no corpo.
+Refatoração de comportamento existente nasce protegida por teste de
+caracterização que fixa o comportamento atual antes da mudança.

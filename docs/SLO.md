@@ -7,3 +7,12 @@
   500ms e erro menor que 1 por cento.
 - Frescor: dado dentro da validade de 14 dias ou CI vermelho, sem exceção.
 - Erro: respostas 5xx são defeito; erro do cliente é 422 padronizado.
+
+## Alerta por taxa de queima
+
+Objetivo de disponibilidade da demonstração: 99% das verificações
+horárias no mês, orçamento de erro de 1%. Queima de 6 ou mais em
+janela longa de 24 h com janela curta de 1 h é incidente; 3 ou mais
+em 72 h com 6 h é correção priorizada; 1 ou mais em 30 dias com 72 h
+revisa o orçamento. Cálculo executável em `scripts/taxa_de_queima.py` e regra completa
+em `docs/RUNBOOK.md`.
