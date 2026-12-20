@@ -137,6 +137,7 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   por taxa de queima do orçamento de erro em janelas múltiplas no
   runbook e em `docs/SLO.md`, com calculadora executável. Métricas
   RED em serviço e USE em recurso declaradas por superfície no
-  runbook; tracing distribuído é N/A sem serviço próprio em rede e
-  log estruturado vale onde há serviço, sem dado pessoal.
+  runbook; tracing OpenTelemetry com span por pedido no middleware de
+  observabilidade, sem exportador nem coletor por padrão, e log
+  estruturado JSON com request-id, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão do conjunto de dados em `docs/DATASET-CARD.md` com origem, cobertura e viés declarado, precisão medida por teste e deriva por frescor; sem modelo de ML, cartão de modelo é N/A por superfície inexistente. Avaliação humana amostral com rubrica e avaliador independente declarada no cartão.

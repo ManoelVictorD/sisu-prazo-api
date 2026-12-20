@@ -27,6 +27,7 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
+from opentelemetry import trace
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import __version__
@@ -255,11 +256,21 @@ def create_app(config: Config | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def observabilidade(request: Request, call_next):  # noqa: ANN001
-        """Request-id + log JSON sem dado pessoal + métricas RED."""
+        """Request-id, span OpenTelemetry, log JSON e métricas RED."""
         inicio = time.monotonic()
         recebido = request.headers.get("x-request-id", "")
         request_id = recebido if recebido.isalnum() and len(recebido) <= 64 else uuid.uuid4().hex
-        resposta = await call_next(request)
+        tracer = trace.get_tracer(__name__)
+        with tracer.start_as_current_span(
+            "http.request",
+            attributes={
+                "http.request.method": request.method,
+                "http.route": _rota_logavel(request.url.path),
+                "request_id": request_id,
+            },
+        ) as span:
+            resposta = await call_next(request)
+            span.set_attribute("http.response.status_code", resposta.status_code)
         duracao = (time.monotonic() - inicio) * 1000
         metricas["requisicoes"] += 1
         metricas["duracao_ms_total"] += duracao
