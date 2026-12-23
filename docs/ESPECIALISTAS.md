@@ -141,3 +141,5 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   observabilidade, sem exportador nem coletor por padrão, e log
   estruturado JSON com request-id, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão do conjunto de dados em `docs/DATASET-CARD.md` com origem, cobertura e viés declarado, precisão medida por teste e deriva por frescor; sem modelo de ML, cartão de modelo é N/A por superfície inexistente. Avaliação humana amostral com rubrica e avaliador independente declarada no cartão.
+
+- ESP-20 Observabilidade e incidente, 2026-12-23: PASSA, `docs/RUNBOOK.md` reescrito por camada da API, com `/health`, frescor de 14 dias e proibição de data sem edital; a versão anterior reprovou na re-auditoria por similaridade.

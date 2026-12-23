@@ -1,60 +1,62 @@
-# Runbook de operação: sisu-prazo-api
+# sisu-prazo-api: plantão da API de prazos
 
-Superfície operada: API local em FastAPI e demonstração estática. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Quem consome esta API é aplicativo, escola e portal que não podem
+mostrar a data inferida do ano passado. O edital do Sisu 2027 saiu em
+18/12/2026: Enem em 18/01/2027, inscrições de 19 a 23/01 até 23h59 de
+Brasília, chamada regular em 29/01 e lista de espera até 02/02. Prazo
+errado aqui faz aluno perder a janela, então o plantão trata dado
+como serviço crítico e disponibilidade como segunda prioridade.
 
-## Sinais
+## Primeiros comandos num incidente
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+Suba local com `python -m sisu_prazo_api servidor --porta 8000` e
+pergunte à própria API: `curl http://127.0.0.1:8000/health` diz se o
+processo vive; `curl http://127.0.0.1:8000/v1/proximos` mostra o que
+o consumidor enxerga. Para conferir sem servidor,
+`python -m sisu_prazo_api prazos --programa sisu --referencia 2026-12-20`
+imprime o calendário com fonte e data de conferência de cada prazo.
 
-## Alerta por taxa de queima
+## Sintomas por camada
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa_de_queima.py`:
+- Data divergindo do edital: o defeito está em
+  `data/prazos-2027.json` ou na leitura em
+  `src/sisu_prazo_api/core/prazos.py`. Corrija o JSON citando o
+  edital, nunca ajuste a resposta na camada HTTP.
+- Prouni ou Fies exibindo data sem edital publicado: proibido neste
+  projeto. Sem fonte oficial, o campo é ausência declarada; data
+  inventada é incidente grave mesmo se depois se confirmar.
+- Resposta 5xx: defeito nosso, sempre. Erro do cliente é 422
+  padronizado; 5xx em `/v1/prazos` ou `/v1/elegibilidade/sisu` pede
+  log estruturado pelo request-id antes de qualquer reinício.
+- Webhook de mudança recusando assinatura válida: confira o segredo
+  configurado e o relógio da máquina; `POST /v1/webhook/validar`
+  existe para testar a assinatura sem disparar mudança real.
+- Latência subindo: `scripts/perf_budget.py` cobra o orçamento p95
+  no CI e `tests/carga.k6.js` mede sob carga; estouro reprova a
+  subida, não vira observação.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Saúde e frescor
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+`GET /health` para o processo, `/metrics` para contadores, e o
+`uptime.yml` horário vigiando a demonstração no Pages com orçamento
+de erro de 1% ao mês. O sinal que manda é o frescor: dado dentro da
+validade de 14 dias ou CI vermelho, sem exceção, porque prazo com
+conferência velha é prazo não confirmado. `atualiza-dados.yml`
+propõe atualização; quem aprova é gente conferindo a fonte.
 
-## Recuperação
+## Subida e volta
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+A API não guarda estado: subir é publicar a versão nova e confirmar
+`/health` e `/v1/proximos` na sequência. Rollback é voltar o commit na
+main pelo fluxo normal, com CI verde, ou republicar o Pages do commit
+anterior. Dado errado não se corrige com rollback silencioso:
+corrige-se o JSON com fonte nova, versão de dados nova e registro no
+changelog, como manda `docs/ROLLBACK.md`. Segredo comprometido não
+volta: rotaciona, conforme `docs/INCIDENT-RESPONSE.md`.
 
-## Postmortem sem culpa
+## Quem acionar e quando
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
-
-## Métricas por tipo de superfície
-
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+Mantenedor: Manoel Victor Duarte. Divergência de prazo contra o MEC
+escala na hora, com link do edital na issue, em qualquer dia da
+semana durante a janela de inscrições. Fora da janela, entra na fila
+do dia. Relato de segurança segue o canal privado do `SECURITY.md`.
