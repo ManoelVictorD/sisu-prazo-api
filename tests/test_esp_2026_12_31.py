@@ -56,6 +56,6 @@ def test_caixa_preta_health_e_caixa_branca_metrics() -> None:
 def test_padrao_codificacao_segura_cobrado() -> None:
     padrao = (RAIZ / "docs" / "CODIFICACAO-SEGURA.md").read_text(encoding="utf-8")
     assert "PW.5.1" in padrao
-    assert "webhook" in padrao
+    assert "Webhook" in padrao
     pyproject = (RAIZ / "pyproject.toml").read_text(encoding="utf-8")
     assert '"S"' in pyproject
