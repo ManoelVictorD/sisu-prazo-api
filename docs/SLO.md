@@ -16,3 +16,16 @@ janela longa de 24 h com janela curta de 1 h é incidente; 3 ou mais
 em 72 h com 6 h é correção priorizada; 1 ou mais em 30 dias com 72 h
 revisa o orçamento. Cálculo executável em `scripts/taxa_de_queima.py` e regra completa
 em `docs/RUNBOOK.md`.
+
+## Caixa-preta combinada à caixa-branca: 31/12/2026 (ESP-10)
+
+Inventário na leitura do capítulo Monitoring Distributed Systems do
+Google SRE Book. Sintoma de fora: `/health` sem resposta, prazo
+errado para quem consulta ou erro 5xx na rota de prazos. Causa por
+dentro: `/metrics` com requisições, erros e duração, identificador
+de requisição em cada resposta e auditoria de método, rota, status
+e duração sem dado de quem chamou. Chamado imediato só para sintoma
+ativo: health fora do ar ou erro subindo na janela de inscrição.
+Detalhe interno sem sintoma, como fonte aguardando conferência,
+fica registrado nos dados, sem chamado. Prova executável:
+`tests/test_esp_2026_12_31.py` sonda health e metrics juntos.

@@ -143,3 +143,33 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão do conjunto de dados em `docs/DATASET-CARD.md` com origem, cobertura e viés declarado, precisão medida por teste e deriva por frescor; sem modelo de ML, cartão de modelo é N/A por superfície inexistente. Avaliação humana amostral com rubrica e avaliador independente declarada no cartão.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA, `docs/RUNBOOK.md` reescrito por camada da API, com `/health`, frescor de 14 dias e proibição de data sem edital; a versão anterior reprovou na re-auditoria por similaridade.
+
+## Calendário do Sisu sob auditoria de especialistas: 31/12/2026
+
+Commit de partida `90ab4ed6478589b04b80cd8cd1f9785034e8a723`. A API que responde prazo oficial com
+fonte e data de conferência recebeu os sete vereditos:
+
+**ESP-08 Desktop: N/A.** Electron e BrowserWindow foram buscados e
+não existem; quem responde é HTTP, quem mostra é página estática.
+
+**ESP-09 IoT/embarcado: N/A.** Sem firmware, sem ESP32, sem MQTT;
+nenhum aparelho conversa com esta API.
+
+**ESP-10 Cloud/DevOps/SRE: PASSA.** Health calado ou prazo errado
+é o sintoma de fora; metrics, identificador de requisição e
+auditoria de rota são a causa por dentro. O par está inventariado
+em docs/SLO.md e sondado junto no teste novo, na leitura do Google
+SRE Book.
+
+**ESP-11 Segurança ofensiva: N/A.** Não há conta para enumerar;
+prazo_id e programa_id nomeiam item de calendário público.
+
+**ESP-12 Defensiva/AppSec: PASSA.** Padrão de codificação segura
+da API em docs/CODIFICACAO-SEGURA.md, PW.5.1 do SSDF, cobrado pelo
+Ruff com família S.
+
+**ESP-13 Privacidade/LGPD: N/A.** Consulta sem identificação e sem
+gravação; artigo 39 não encontra operador nem controlador.
+
+**ESP-14 QA: PASSA.** MC/DC da elegibilidade: edição, redação e
+treineiro derrubando a elegibilidade um por vez.
