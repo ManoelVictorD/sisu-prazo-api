@@ -29,3 +29,7 @@ ativo: health fora do ar ou erro subindo na janela de inscrição.
 Detalhe interno sem sintoma, como fonte aguardando conferência,
 fica registrado nos dados, sem chamado. Prova executável:
 `tests/test_esp_2026_12_31.py` sonda health e metrics juntos.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Chamar quando prazo errado estiver no ar perto de marco do Sisu ou a rota de prazos responder erro para quem consulta, com correcao possivel na hora (republicar o dado conferido ou voltar a release anterior) e candidato podendo perder data por confiar na resposta. Aviso de frescor fora de janela e erro isolado de cliente viram painel e registro.

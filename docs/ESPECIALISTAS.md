@@ -173,3 +173,15 @@ gravação; artigo 39 não encontra operador nem controlador.
 
 **ESP-14 QA: PASSA.** MC/DC da elegibilidade: edição, redação e
 treineiro derrubando a elegibilidade um por vez.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Demonstracao sem imagem de conteudo; favicon SVG, quadros de prazo em texto e PNG apenas em baseline. Nada para srcset ou sizes apos a busca. |
+| ESP-16 titulo da pagina | PASSA | Titulo unico da demonstracao nomeia prazos do Sisu 2027 com fonte; escolher programa ou conferir elegibilidade acontece na mesma pagina, sem dado de candidato no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Limpeza de rotas simuladas da QA visual deixou de engolir erro e avisa com nome; arquivo ilegivel do check-links justificado. |
+| ESP-18 ambiente documentado | PASSA | .env.example existente completado com SISU_PRAZO_DADOS, ferramentas de QA e BASE_URL do k6, sem valor real; protecao de .env ja existia. |
+| ESP-19 dependency review | PASSA | Workflow proprio restrito a pull_request, fail-on-severity high e action fixada por SHA completo, relidos no conteudo. |
+| ESP-20 alerta acionavel | PASSA | Regra de chamado sobre prazo errado ou API fora no docs/SLO.md. |
+| ESP-21 esquema de modelo | N/A | Prazos servidos de dado versionado com fonte e conferencia; busca sem treino, inferencia, embedding ou biblioteca de modelo. |
