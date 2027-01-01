@@ -135,7 +135,7 @@ def ids_renderizados(raiz: Path, cache: dict) -> set:
                 try:
                     texto = (Path(dirpath) / nome).read_text(encoding="utf-8", errors="ignore")
                 except OSError:
-                    # ESP-17: arquivo ilegivel pulado de proposito; o restante da varredura segue e o link quebrado continua reprovando.
+                    # ESP-17: arquivo ilegivel pulado de proposito; a varredura segue.
                     continue
                 achados |= {a.lower() for a in RE_ID.findall(texto)}
                 achados |= {
